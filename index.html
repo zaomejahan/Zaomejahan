@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ArtisanAI Fusion | Next-Gen Creative Business Platform</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6C63FF;
+            --secondary: #FF6584;
+            --accent: #36D1DC;
+            --dark: #2A2D43;
+            --light: #F8F9FA;
+            --gray: #6C757D;
+            --success: #28A745;
+            --warning: #FFC107;
+            --gradient: linear-gradient(135deg, #6C63FF 0%, #36D1DC 100%);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background-color: #f9f9ff;
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+        
+        h1 {
+            font-size: 3.5rem;
+            line-height: 1.2;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        h2 {
+            font-size: 2.5rem;
+            color: var(--dark);
+            position: relative;
+            display: inline-block;
+            margin-bottom: 2rem;
+        }
+        
+        h2:after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 70px;
+            height: 4px;
+            background: var(--gradient);
+            border-radius: 2px;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header */
+        header {
+            padding: 1.5rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            background-color: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+        }
+        
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2rem;
+            font-weight: 900;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo i {
+            margin-right: 10px;
+            color: var(--accent);
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 2rem;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+        
+        .cta-button {
+            background: var(--gradient);
+            color: white;
+            border: none;
+            padding: 0.8rem 1.8rem;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: inline-flex;
+            align-items: center;
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(108, 99, 255, 0.2);
+        }
+        
+        /* Hero Section */
+        .hero {
+            padding: 10rem 0 5rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+        
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            color: var(--gray);
+        }
+        
+        .hero-image {
+            position: relative;
+        }
+        
+        .hero-image img {
+            max-width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+        
+        .floating-badge {
+            position: absolute;
+            background: white;
+            padding: 1rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            display: flex;
+            align-items: center;
+        }
+        
+        .badge-1 {
+            top: 20px;
+            right: 20px;
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        .badge-2 {
+            bottom: 40px;
+            left: -20px;
+            animation: float 3s ease-in-out infinite 0.5s;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+        
+        /* Features Section */
+        .section {
+            padding: 5rem 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .section-title h2:after {
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .feature-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .feature-icon {
+            width: 70px;
+            height: 70px;
+            background: var(--gradient);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .feature-icon i {
+            font-size: 1.8rem;
+            color: white;
+        }
+        
+        /* AI Tools Section */
+        .ai-tools {
+            background: linear-gradient(135deg, #f8f9ff 0%, #f0f2ff 100%);
+            border-radius: 30px;
+            padding: 4rem;
+            margin: 3rem 0;
+        }
+        
+        .tools-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        .tool-item {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            display: flex;
+            align-items: center;
+        }
+        
+        .tool-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--gradient);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 1rem;
+            flex-shrink: 0;
+        }
+        
+        .tool-icon i {
+            color: white;
+            font-size: 1.2rem;
+        }
+        
+        /* Dashboard Preview */
+        .dashboard-preview {
+            background: var(--dark);
+            border-radius: 20px;
+            padding: 2rem;
+            color: white;
+            margin-top: 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+        
+        .dashboard-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .stat-card {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 1.5rem;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--accent);
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+        
+        /* Unique Features */
+        .unique-features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .unique-feature {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.08);
+            border-top: 5px solid var(--primary);
+        }
+        
+        .feature-tag {
+            display: inline-block;
+            background: var(--gradient);
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            margin-bottom: 1rem;
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 4rem 0 2rem;
+            margin-top: 5rem;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .footer-logo {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.6);
+        }
+        
+        /* Responsive */
+        @media (max-width: 992px) {
+            .hero {
+                grid-template-columns: 1fr;
+                text-align: center;
+                padding: 8rem 0 3rem;
+            }
+            
+            h1 {
+                font-size: 2.8rem;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .ai-tools {
+                padding: 2rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            h2 {
+                font-size: 1.8rem;
+            }
+            
+            .dashboard-preview {
+                padding: 1.5rem;
+            }
+            
+            .features-grid, .unique-features {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">
+                    <i class="fas fa-palette"></i>
+                    ArtisanAI Fusion
+                </div>
+                <ul class="nav-links">
+                    <li><a href="#features">Features</a></li>
+                    <li><a href="#ai-tools">AI Tools</a></li>
+                    <li><a href="#dashboard">Dashboard</a></li>
+                    <li><a href="#unique">Unique Features</a></li>
+                </ul>
+                <button class="cta-button">Get Started Free <i class="fas fa-arrow-right"></i></button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Next-Gen Creative Business Platform</h1>
+                <p>Integrating AI-powered marketing, freelancing, and graphic design tools in a single platform. Outperform traditional marketplaces with our unique fusion of productivity tools and creative intelligence.</p>
+                <button class="cta-button">Start Creating <i class="fas fa-magic"></i></button>
+            </div>
+            <div class="hero-image">
+                <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Creative Workspace">
+                <div class="floating-badge badge-1">
+                    <div class="tool-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <div style="margin-left: 10px;">
+                        <strong>AI Assistant</strong>
+                        <p>Real-time suggestions</p>
+                    </div>
+                </div>
+                <div class="floating-badge badge-2">
+                    <div class="tool-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <div style="margin-left: 10px;">
+                        <strong>+42% Productivity</strong>
+                        <p>vs traditional platforms</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="section" id="features">
+        <div class="container">
+            <div class="section-title">
+                <h2>All-in-One Platform Features</h2>
+                <p>Everything you need to succeed in marketing, freelancing, and graphic design</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-bullhorn"></i>
+                    </div>
+                    <h3>AI Marketing Suite</h3>
+                    <p>Automated ad creation, SEO optimization, social media scheduling, and analytics powered by AI algorithms.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-pencil-ruler"></i>
+                    </div>
+                    <h3>Design Studio</h3>
+                    <p>Advanced graphic design tools with AI-assisted templates, color matching, and brand consistency checks.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-handshake"></i>
+                    </div>
+                    <h3>Freelance Hub</h3>
+                    <p>Smart project matching, contract management, secure payments, and collaboration tools for freelancers.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <h3>AI Co-Pilot</h3>
+                    <p>Context-aware suggestions for designs, marketing copy, and business decisions based on your data.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI Tools Section -->
+    <section class="section" id="ai-tools">
+        <div class="container">
+            <div class="section-title">
+                <h2>Integrated AI Tools</h2>
+                <p>Free AI-powered tools that give you an edge over traditional platforms</p>
+            </div>
+            <div class="ai-tools">
+                <h3>Creative & Business AI Suite</h3>
+                <p>All these tools are included for free, unlike other platforms that charge per use:</p>
+                
+                <div class="tools-container">
+                    <div class="tool-item">
+                        <div class="tool-icon">
+                            <i class="fas fa-image"></i>
+                        </div>
+                        <div>
+                            <h4>AI Image Generator</h4>
+                            <p>Create unique visuals from text prompts</p>
+                        </div>
+                    </div>
+                    <div class="tool-item">
+                        <div class="tool-icon">
+                            <i class="fas fa-font"></i>
+                        </div>
+                        <div>
+                            <h4>Copywriting Assistant</h4>
+                            <p>Generate marketing copy in seconds</p>
+                        </div>
+                    </div>
+                    <div class="tool-item">
+                        <div class="tool-icon">
+                            <i class="fas fa-chart-bar"></i>
+                        </div>
+                        <div>
+                            <h4>Predictive Analytics</h4>
+                            <p>Forecast market trends and performance</p>
+                        </div>
+                    </div>
+                    <div class="tool-item">
+                        <div class="tool-icon">
+                            <i class="fas fa-video"></i>
+                        </div>
+                        <div>
+                            <h4>Video Content Creator</h4>
+                            <p>Auto-generate short videos for social media</p>
+                        </div>
+                    </div>
+                    <div class="tool-item">
+                        <div class="tool-icon">
+                            <i class="fas fa-search-dollar"></i>
+                        </div>
+                        <div>
+                            <h4>SEO Optimizer</h4>
+                            <p>Real-time SEO suggestions for content</p>
+                        </div>
+                    </div>
+                    <div class="tool-item">
+                        <div class="tool-icon">
+                            <i class="fas fa-cogs"></i>
+                        </div>
+                        <div>
+                            <h4>Workflow Automator</h4>
+                            <p>Automate repetitive tasks and processes</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dashboard Preview -->
+    <section class="section" id="dashboard">
+        <div class="container">
+            <div class="section-title">
+                <h2>Unified Dashboard</h2>
+                <p>Everything in one place - No more switching between 10 different apps</p>
+            </div>
+            
+            <div class="dashboard-preview">
+                <div class="dashboard-header">
+                    <h3>Your Business Dashboard</h3>
+                    <div class="cta-button">Live Preview</div>
+                </div>
+                
+                <div class="dashboard-stats">
+                    <div class="stat-card">
+                        <span class="stat-value">+85%</span>
+                        <p>Faster project completion</p>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-value">3.5x</span>
+                        <p>More client engagement</p>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-value">-60%</span>
+                        <p>Reduced overhead costs</p>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-value">24/7</span>
+                        <p>AI Assistant available</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Unique Features -->
+    <section class="section" id="unique">
+        <div class="container">
+            <div class="section-title">
+                <h2>Innovative Features</h2>
+                <p>Amalgamation of existing technologies for unprecedented productivity</p>
+            </div>
+            
+            <div class="unique-features">
+                <div class="unique-feature">
+                    <span class="feature-tag">Blockchain-Powered</span>
+                    <h3>Smart Contracts & IP Protection</h3>
+                    <p>Blockchain-verified contracts and automatic intellectual property protection for all your creative work.</p>
+                </div>
+                
+                <div class="unique-feature">
+                    <span class="feature-tag">AR Integration</span>
+                    <h3>Virtual Product Preview</h3>
+                    <p>Let clients preview designs in real-world settings using augmented reality before finalizing.</p>
+                </div>
+                
+                <div class="unique-feature">
+                    <span class="feature-tag">AI Matchmaking</span>
+                    <h3>Project-Freelancer Matching</h3>
+                    <p>Our AI analyzes thousands of data points to match freelancers with perfect projects, increasing success rates by 70%.</p>
+                </div>
+                
+                <div class="unique-feature">
+                    <span class="feature-tag">Collaborative AI</span>
+                    <h3>Multi-User AI Brainstorming</h3>
+                    <p>Real-time collaborative AI sessions where teams can brainstorm with AI assistance simultaneously.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div>
+                    <div class="footer-logo">
+                        <i class="fas fa-palette"></i> ArtisanAI Fusion
+                    </div>
+                    <p>The next-generation platform for creative professionals and businesses. Outperform traditional marketplaces with our integrated approach.</p>
+                </div>
+                
+                <div>
+                    <h4>Platform Comparison</h4>
+                    <ul style="list-style: none; margin-top: 1rem;">
+                        <li style="margin-bottom: 0.5rem;"><i class="fas fa-check" style="color: var(--accent); margin-right: 10px;"></i> vs Amazon: 40% lower fees</li>
+                        <li style="margin-bottom: 0.5rem;"><i class="fas fa-check" style="color: var(--accent); margin-right: 10px;"></i> vs Upwork: AI-powered matching</li>
+                        <li style="margin-bottom: 0.5rem;"><i class="fas fa-check" style="color: var(--accent); margin-right: 10px;"></i> vs Fiverr: Advanced tools included</li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4>Start Free Today</h4>
+                    <p>No credit card required. Get access to all basic features and 5 AI tool uses daily for free.</p>
+                    <button class="cta-button" style="margin-top: 1rem;">Create Your Account</button>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 ArtisanAI Fusion. All rights reserved. | The future of creative business platforms</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // CTA button interactions
+        document.querySelectorAll('.cta-button').forEach(button => {
+            button.addEventListener('click', function() {
+                alert("Welcome to ArtisanAI Fusion! This is a demo. In a real implementation, this would open a signup modal.");
+            });
+        });
+        
+        // Animated counter for dashboard stats
+        function animateCounter(element, targetValue) {
+            let currentValue = 0;
+            const increment = targetValue / 50;
+            const timer = setInterval(() => {
+                currentValue += increment;
+                if(currentValue >= targetValue) {
+                    element.textContent = targetValue + (element.textContent.includes('%') ? '%' : 'x');
+                    clearInterval(timer);
+                } else {
+                    element.textContent = Math.floor(currentValue) + (element.textContent.includes('%') ? '%' : 'x');
+                }
+            }, 30);
+        }
+        
+        // Trigger counter animation when dashboard is in view
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.5
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if(entry.isIntersecting) {
+                    const statValues = document.querySelectorAll('.stat-value');
+                    statValues.forEach(value => {
+                        const text = value.textContent;
+                        const numValue = parseFloat(text);
+                        if(!isNaN(numValue)) {
+                            value.textContent = '0' + (text.includes('%') ? '%' : 'x');
+                            animateCounter(value, numValue);
+                        }
+                    });
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+        
+        const dashboardSection = document.querySelector('.dashboard-preview');
+        if(dashboardSection) {
+            observer.observe(dashboardSection);
+        }
+        
+        // Feature card hover effects enhancement
+        const featureCards = document.querySelectorAll('.feature-card');
+        featureCards.forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.boxShadow = '0 20px 40px rgba(108, 99, 255, 0.15)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.boxShadow = '0 10px 30px rgba(0, 0, 0, 0.05)';
+            });
+        });
+    </script>
+</body>
+</html>
